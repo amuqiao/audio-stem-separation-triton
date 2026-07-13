@@ -1,0 +1,26 @@
+name: "htdemucs_ft_drums"
+platform: "onnxruntime_onnx"
+max_batch_size: 0
+
+input [
+  {
+    name: "mix"
+    data_type: TYPE_FP32
+    dims: [ 1, 2, 343980 ]
+  }
+]
+
+output [
+  {
+    name: "stems"
+    data_type: TYPE_FP32
+    dims: [ 1, 4, 2, 343980 ]
+  }
+]
+
+instance_group [
+  {
+    count: 1
+    kind: KIND_GPU
+  }
+]
